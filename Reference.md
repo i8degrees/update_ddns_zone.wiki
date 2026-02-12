@@ -8,6 +8,7 @@
 ## pages
 
 - [[page.wikipage]]
+- [[page.wikipage]]
 
 ## Reference Links
 
