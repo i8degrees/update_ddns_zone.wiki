@@ -1,0 +1,41 @@
+diff --git i/scripts/deploy.sh w/scripts/deploy.sh
+index 3ef0b93..facf3df 100755
+--- i/scripts/deploy.sh
++++ w/scripts/deploy.sh
+@@ -9,6 +9,36 @@
+   #"dist/update_ddns_zone-1.0.0.tar.gz"
+ #)
+ 
++#bool upload_file(path = required, dest = required)
++function upload_file() {
++  path="$1"
++  dest="$2"
++
++  if [ -z "$path" ]; then
++    echo "ERROR: The function requires an existing file path."
++    echo
++    return 1
++  fi
++
++  if [ -z "$dest" ]; then
++    echo "ERROR: The function requires a filesystem path (file or dir)."
++    echo
++    return 1
++  fi
++
++  # TODO(JEFF): Check for `/` char at the end of $dest
++
++  if ! $DEPLOY_CMD -O "${path}" ${SSH_HOST_STR}:${dest}; then
++    echo "CRIT: Failed to transfer ${path}:${dest} at ${SSH_HOST_STR} - halting!"
++    echo
++    exit 1
++  fi
++}
++#bool upload_files(path = required)
++function upload_files() {
++  paths=("$1")
++}
++
+ # package
+ #DEPLOY_PACKAGE_VERSION=1.1.0
+ DEPLOY_PACKAGE_VERSION="$(cat pyproject.toml | tomlq .project.version)"
